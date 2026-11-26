@@ -1,0 +1,26 @@
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & IDE
+.pytest_cache/
+.DS_Store
+.vscode/
+.idea/
+
+# Streamlit (keep theme and server config, ignore local secrets)
+.streamlit/*
+!.streamlit/config.toml
+
+# Generated reports & debug files
+*.pdf
+debug_frames/
+
+# Environment files
+.env

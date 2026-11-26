@@ -1,0 +1,12 @@
+[theme]
+base = "dark"
+backgroundColor = "#000000"
+secondaryBackgroundColor = "#0A0A0A"
+textColor = "#F5F5F5"
+primaryColor = "#F5F5F5"
+
+[server]
+maxMessageSize = 150
+
+[browser]
+gatherUsageStats = false

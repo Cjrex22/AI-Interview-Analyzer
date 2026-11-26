@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@300;400;500&family=Google+Sans:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap" />
+  <link rel="stylesheet" href="recorder.css" />
+</head>
+<body>
+  <div id="root" class="rec-root">
+    <div id="stageCard" class="stage-card">
+      <div id="idlePlaceholder" class="stage-placeholder">Camera off</div>
+      <video id="previewVideo" class="preview-video hidden" muted autoplay playsinline disablePictureInPicture disableRemotePlayback></video>
+      <div id="framingGuide" class="framing-guide hidden" aria-hidden="true"></div>
+      <div id="audioOnlyBadge" class="stage-placeholder hidden">Audio-only mode (no camera)</div>
+    </div>
+
+    <div id="startingRow" class="status-panel hidden">
+      <div class="progress-text">Starting camera and microphone</div>
+      <div class="progress-track"><div class="progress-slider"></div></div>
+    </div>
+
+    <div id="liveRow" class="status-panel hidden">
+      <div class="live-top">
+        <span id="timerText" class="timer-text">00:00</span>
+        <span class="sep">/</span>
+        <span id="liveStatusText" class="live-status-text">Recording</span>
+      </div>
+      <div class="mic-row">
+        <span class="mic-lbl">MIC</span>
+        <div class="mic-track"><div id="micFill" class="mic-fill" style="width:0%"></div></div>
+      </div>
+      <div id="liveWarnText" class="inline-warn hidden"></div>
+    </div>
+
+    <div id="noticeBox" class="notice-panel hidden">
+      <span id="noticeDot" class="dot"></span>
+      <span id="noticeText"></span>
+    </div>
+
+    <div class="controls-row">
+      <button id="primaryBtn" type="button" class="primary-btn">Start interview</button>
+    </div>
+
+    <details id="deviceDrawer" class="device-drawer hidden">
+      <summary class="device-summary">Camera and microphone devices</summary>
+      <div class="device-grid">
+        <label class="device-field">
+          <span class="device-lbl">Camera</span>
+          <select id="cameraSelect" class="device-select"></select>
+        </label>
+        <label class="device-field">
+          <span class="device-lbl">Microphone</span>
+          <select id="micSelect" class="device-select"></select>
+        </label>
+      </div>
+    </details>
+  </div>
+
+  <script src="recorder.js"></script>
+</body>
+</html>

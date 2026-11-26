@@ -1,0 +1,779 @@
+/* ==========================================================================
+   AI Interview Analyzer — Editorial Monochrome Theme
+   Loaded once via st.markdown with unsafe_allow_html=True.
+   Google Fonts ('Google Sans Flex' + 'Google Sans' + 'DM Sans') loaded via link tag.
+
+   Streamlit data-testid selectors used (may need updates on major Streamlit upgrades):
+   - [data-testid="stToolbar"], [data-testid="stDecoration"], [data-testid="stStatusWidget"], [data-testid="stAppDeployButton"]
+   - [data-testid="stAppViewContainer"], [data-testid="stMainBlockContainer"]
+   - [data-testid="stSelectbox"], [data-baseweb="select"], [data-baseweb="popover"]
+   - [data-testid="stBaseButton-primary"], [data-testid="stBaseButton-secondary"], [data-testid="stDownloadButton"]
+   - [data-testid="stAudioInput"]
+   - [data-testid="stCustomComponentV1"], [data-testid="stIFrame"]
+   - [data-testid="stVerticalBlockBorderWrapper"]
+   ========================================================================== */
+
+:root {
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --surface-hover: #121212;
+  --border: #1F1F1F;
+  --border-secondary-btn: #2A2A2A;
+  --border-focus: #5C5C5C;
+  --text-primary: #F5F5F5;
+  --text-secondary: #8A8A8A;
+  --text-muted: #5C5C5C;
+  --btn-primary-bg: #F5F5F5;
+  --btn-primary-hover: #FFFFFF;
+  --btn-primary-text: #000000;
+  --status-good: #7FB08A;
+  --status-warn: #C9A15B;
+  --status-bad: #C46A6A;
+  --font-sans: 'Google Sans Flex', 'Google Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+/* Global reset & font enforcement */
+html, body, .stApp, [data-testid="stAppViewContainer"],
+[class*="css"], button, input, textarea, select, label,
+p, span:not([data-testid="stIconMaterial"]):not(.material-symbols-rounded):not(.material-symbols-outlined):not(.material-icons),
+div, h1, h2, h3, h4, table, th, td,
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"] {
+  font-family: var(--font-sans) !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Preserve Streamlit Material icon ligatures (e.g. st.expander toggle arrow) */
+html body [data-testid="stIconMaterial"],
+[data-testid="stExpander"] [data-testid="stIconMaterial"],
+.material-symbols-rounded,
+.material-symbols-outlined,
+.material-icons {
+  font-family: 'Material Symbols Rounded', 'Material Icons', sans-serif !important;
+  color: var(--text-secondary) !important;
+}
+
+.stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"] {
+  background-color: var(--bg) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Hide Streamlit default chrome */
+#MainMenu,
+footer,
+header,
+[data-testid="stHeader"],
+[data-testid="stToolbar"],
+[data-testid="stDecoration"],
+[data-testid="stStatusWidget"],
+[data-testid="stAppDeployButton"],
+.stDeployButton {
+  display: none !important;
+  visibility: hidden !important;
+}
+
+/* Layout & whitespace */
+.block-container,
+[data-testid="stMainBlockContainer"] {
+  max-width: 1200px !important;
+  padding: 2.5rem 2rem 4rem 2rem !important;
+  margin: 0 auto !important;
+}
+
+/* Remove blue focus rings globally */
+*:focus,
+*:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Links */
+a, a:visited, a:hover, a:active {
+  color: var(--text-primary) !important;
+  text-decoration: underline;
+  text-decoration-color: var(--text-muted);
+  text-underline-offset: 3px;
+}
+
+/* Typography */
+.app-header {
+  margin-bottom: 1.75rem;
+}
+
+.app-title {
+  font-size: 2.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.app-subtitle {
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+}
+
+.section-label {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.section-spacer {
+  height: 3rem;
+}
+
+.hairline-rule {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 3rem 0;
+}
+
+.body-muted {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 0.85rem;
+}
+
+/* Quiet step indicator */
+.step-indicator {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 3rem;
+}
+
+.step-item {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--text-muted);
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid transparent;
+  letter-spacing: 0.01em;
+}
+
+.step-item.active {
+  color: var(--text-primary);
+  border-bottom: 1px solid var(--text-primary);
+}
+
+.step-item.done {
+  color: var(--text-secondary);
+}
+
+.step-num {
+  font-variant-numeric: tabular-nums;
+  margin-right: 0.45rem;
+}
+
+/* Cards */
+.editorial-card,
+[data-testid="stVerticalBlockBorderWrapper"] {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  padding: 24px !important;
+  box-shadow: none !important;
+}
+
+.card-heading {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+/* Selectbox & Inputs */
+[data-testid="stSelectbox"] label {
+  color: var(--text-muted) !important;
+  font-size: 0.7rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+[data-baseweb="select"] > div {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+  min-height: 44px !important;
+}
+
+[data-baseweb="select"] > div:hover,
+[data-baseweb="select"] > div:focus-within {
+  border-color: var(--border-focus) !important;
+}
+
+[data-baseweb="select"] svg {
+  fill: var(--text-secondary) !important;
+  color: var(--text-secondary) !important;
+}
+
+[data-baseweb="popover"],
+[data-baseweb="menu"],
+ul[role="listbox"] {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+}
+
+li[role="option"] {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  font-size: 0.92rem !important;
+}
+
+li[role="option"]:hover,
+li[role="option"][aria-selected="true"] {
+  background-color: var(--surface-hover) !important;
+  color: var(--text-primary) !important;
+}
+
+/* Buttons: Primary (white fill, black text) & Secondary (transparent, hairline border) */
+.stButton > button[kind="primary"],
+[data-testid="stBaseButton-primary"] {
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--btn-primary-text) !important;
+  border: 1px solid var(--btn-primary-bg) !important;
+  border-radius: 6px !important;
+  font-weight: 500 !important;
+  font-size: 0.88rem !important;
+  padding: 0.55rem 1.25rem !important;
+  min-height: 40px !important;
+}
+
+.stButton > button[kind="primary"] *,
+[data-testid="stBaseButton-primary"] * {
+  color: var(--btn-primary-text) !important;
+}
+
+.stButton > button[kind="primary"]:hover,
+[data-testid="stBaseButton-primary"]:hover {
+  background-color: var(--btn-primary-hover) !important;
+  border-color: var(--btn-primary-hover) !important;
+  color: var(--btn-primary-text) !important;
+}
+
+.stButton > button[kind="secondary"],
+[data-testid="stBaseButton-secondary"],
+[data-testid="stDownloadButton"] > button {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-secondary-btn) !important;
+  border-radius: 6px !important;
+  font-weight: 400 !important;
+  font-size: 0.88rem !important;
+  padding: 0.55rem 1.25rem !important;
+  min-height: 40px !important;
+}
+
+.stButton > button[kind="secondary"] *,
+[data-testid="stBaseButton-secondary"] *,
+[data-testid="stDownloadButton"] > button * {
+  color: var(--text-primary) !important;
+}
+
+.stButton > button[kind="secondary"]:hover,
+[data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stDownloadButton"] > button:hover {
+  background-color: transparent !important;
+  border-color: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+.stButton > button:disabled,
+[data-testid="stBaseButton-primary"]:disabled,
+[data-testid="stBaseButton-secondary"]:disabled {
+  background-color: var(--surface) !important;
+  color: var(--text-muted) !important;
+  border: 1px solid var(--border) !important;
+  opacity: 1 !important;
+  cursor: not-allowed !important;
+}
+
+.stButton > button:disabled *,
+[data-testid="stBaseButton-primary"]:disabled *,
+[data-testid="stBaseButton-secondary"]:disabled * {
+  color: var(--text-muted) !important;
+}
+
+/* WebRTC iframe container */
+[data-testid="stCustomComponentV1"],
+iframe[title*="streamlit_webrtc"] {
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  overflow: hidden !important;
+  background-color: var(--surface) !important;
+}
+
+/* Inline live camera stats */
+.live-stats-line {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.65rem;
+  letter-spacing: 0.01em;
+}
+
+.live-stats-line span.val {
+  color: var(--text-primary);
+}
+
+.live-stats-sep {
+  color: var(--text-muted);
+  margin: 0 0.5rem;
+}
+
+/* Audio Input — strictly monochrome */
+[data-testid="stAudioInput"] > div,
+[data-testid="stAudioInput"] [data-baseweb="base-input"],
+.stAudioInput > div {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stAudioInput"] button {
+  background-color: transparent !important;
+  color: var(--text-primary) !important;
+  border: none !important;
+}
+
+[data-testid="stAudioInput"] button:hover {
+  background-color: var(--surface-hover) !important;
+}
+
+[data-testid="stAudioInput"] svg {
+  fill: var(--text-primary) !important;
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stAudioInput"] span,
+[data-testid="stAudioInput"] div {
+  color: var(--text-primary) !important;
+}
+
+/* Quiet indeterminate 2px status bar */
+.status-progress-wrap {
+  margin: 0.85rem 0;
+}
+
+.status-progress-text {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-bottom: 0.45rem;
+}
+
+.status-progress-track {
+  width: 100%;
+  height: 2px;
+  background-color: var(--border);
+  overflow: hidden;
+  position: relative;
+}
+
+.status-progress-fill {
+  width: 35%;
+  height: 2px;
+  background-color: var(--text-primary);
+  position: absolute;
+  left: -35%;
+  animation: monoSlide 1.3s ease-in-out infinite;
+}
+
+@keyframes monoSlide {
+  0% { left: -35%; }
+  100% { left: 100%; }
+}
+
+/* Notice / error messages (flat monochrome cards, no yellow/blue banners) */
+.notice-line {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  padding: 0.75rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* Transcript card */
+.transcript-body {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.filler-underline {
+  border-bottom: 1px solid var(--status-warn);
+  padding-bottom: 1px;
+}
+
+.transcript-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.transcript-metric-cell {
+  padding-right: 1rem;
+}
+
+.transcript-metric-cell + .transcript-metric-cell {
+  padding-left: 1.25rem;
+  border-left: 1px solid var(--border);
+}
+
+.transcript-metric-val {
+  font-size: 2rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.transcript-metric-lbl {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+}
+
+/* Report: Overall score block */
+.overall-score-block {
+  text-align: center;
+  padding: 2rem 0 2.5rem 0;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 2.25rem;
+}
+
+.overall-score-row {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.overall-score-num {
+  font-size: 6rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.overall-score-denom {
+  font-size: 1.25rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.overall-score-caption {
+  font-size: 0.7rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-top: 0.65rem;
+}
+
+.overall-weights-line {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  font-variant-numeric: tabular-nums;
+  margin-top: 0.75rem;
+}
+
+/* Report: Horizontal breakdown bars */
+.bars-card {
+  margin-bottom: 2rem;
+}
+
+.bar-row {
+  display: grid;
+  grid-template-columns: 90px 1fr 56px;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 0.75rem 0;
+}
+
+.bar-row-label {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+.bar-track {
+  width: 100%;
+  height: 2px;
+  background-color: var(--border);
+  position: relative;
+}
+
+.bar-fill {
+  height: 2px;
+  background-color: var(--text-primary);
+}
+
+.bar-row-val {
+  font-size: 0.95rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Report: Key-value metric rows inside side-by-side cards */
+.kv-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.kv-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.kv-row:first-of-type {
+  padding-top: 0.25rem;
+}
+
+.kv-label {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.kv-value {
+  font-size: 0.95rem;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+/* Report: Status dots & plain insight lists */
+.status-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dot-good { background-color: var(--status-good); }
+.dot-warn { background-color: var(--status-warn); }
+.dot-bad  { background-color: var(--status-bad); }
+
+.insight-list {
+  margin-top: 0.25rem;
+}
+
+.insight-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.insight-row:last-child {
+  border-bottom: none;
+}
+
+.insight-row .status-dot {
+  transform: translateY(-2px);
+}
+
+/* Rubric evidence line under sub-scores */
+.rubric-row {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.rubric-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.rubric-top {
+  display: grid;
+  grid-template-columns: 120px 1fr 72px;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.rubric-evidence {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.35rem;
+  line-height: 1.45;
+}
+
+/* Collapsed "How this was scored" expander */
+[data-testid="stExpander"] {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  margin-top: 1.5rem !important;
+}
+
+[data-testid="stExpander"] summary,
+[data-testid="stExpander"] summary *:not([data-testid="stIconMaterial"]) {
+  color: var(--text-secondary) !important;
+  font-size: 0.85rem !important;
+  background-color: transparent !important;
+}
+
+[data-testid="stExpander"] summary:hover,
+[data-testid="stExpander"] summary:hover * {
+  color: var(--text-primary) !important;
+}
+
+[data-testid="stExpander"] svg {
+  fill: var(--text-secondary) !important;
+}
+
+.low-conf-underline {
+  border-bottom: 1px dotted var(--status-bad);
+  padding-bottom: 1px;
+}
+
+.transcript-legend {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 0.65rem;
+}
+
+/* Editable transcript textarea - monochrome black/hairline, no blue focus */
+[data-testid="stTextArea"] label,
+[data-testid="stTextArea"] label * {
+  font-size: 0.7rem !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.14em !important;
+  color: var(--text-muted) !important;
+}
+
+[data-testid="stTextArea"] textarea {
+  background-color: var(--surface) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 8px !important;
+  font-size: 0.9rem !important;
+  line-height: 1.55 !important;
+}
+
+[data-testid="stTextArea"] textarea:focus {
+  border-color: var(--border-focus) !important;
+  box-shadow: none !important;
+  outline: none !important;
+}
+
+/* Live unified session status & monochrome mic bar */
+.live-status-box {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.75rem 0.95rem;
+  margin-top: 0.75rem;
+}
+
+.live-status-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.live-status-timer {
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.live-status-face {
+  color: var(--text-secondary);
+}
+
+.live-mic-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.55rem;
+}
+
+.live-mic-lbl {
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+.live-mic-track {
+  flex: 1;
+  height: 3px;
+  background-color: var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.live-mic-fill {
+  height: 100%;
+  background-color: var(--text-primary);
+  border-radius: 2px;
+}
+
+.progress-step {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  padding: 0.3rem 0;
+}
+
+.progress-step.done,
+.progress-step.active {
+  color: var(--text-primary);
+}
+
+.timeline-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Force pure black preview frame & suppress any WebRTC native backdrop flash */
+[data-testid="stCustomComponentV1"],
+iframe[title*="streamlit_webrtc"] {
+  background-color: #000000 !important;
+  box-shadow: none !important;
+}

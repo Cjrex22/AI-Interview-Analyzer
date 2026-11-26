@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    overflow: hidden;
+    height: 0;
+  }
+</style>
+</head>
+<body>
+<script>
+// SESSION: Local zero-dependency Streamlit Component v1 media permission & device probe.
+(function () {
+  var lastKey = "";
+  var inflight = false;
+
+  function sendMsg(type, payload) {
+    var msg = Object.assign({ isStreamlitMessage: true, type: type }, payload || {});
+    window.parent.postMessage(msg, "*");
+  }
+
+  async function queryPermission(name) {
+    if (!navigator.permissions || !navigator.permissions.query) return "unknown";
+    try {
+      var res = await navigator.permissions.query({ name: name });
+      return res.state || "unknown";
+    } catch (e) {
+      return "unknown";
+    }
+  }
+
+  async function probe(forceSeq) {
+    if (inflight) return;
+    inflight = true;
+    try {
+      var micPerm = await queryPermission("microphone");
+      var camPerm = await queryPermission("camera");
+      var hasMic = true;
+      var hasCam = true;
+      if (navigator.mediaDevices && navigator.mediaDevices.enumerateDevices) {
+        try {
+          var devs = await navigator.mediaDevices.enumerateDevices();
+          var aud = devs.filter(function (d) { return d.kind === "audioinput"; });
+          var vid = devs.filter(function (d) { return d.kind === "videoinput"; });
+          if (devs.length > 0) {
+            hasMic = aud.length > 0;
+            hasCam = vid.length > 0;
+          }
+        } catch (e) {
+          // enumerateDevices blocked -> leave defaults
+        }
+      }
+      var state = {
+        micPerm: micPerm,
+        camPerm: camPerm,
+        hasMic: hasMic,
+        hasCam: hasCam,
+        probeSeq: forceSeq || 0
+      };
+      var key = JSON.stringify([micPerm, camPerm, hasMic, hasCam, forceSeq || 0]);
+      if (key !== lastKey) {
+        lastKey = key;
+        sendMsg("streamlit:setComponentValue", { value: state });
+      }
+    } finally {
+      inflight = false;
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    var data = event.data;
+    if (!data || data.type !== "streamlit:render") return;
+    var seq = (data.args && data.args.probe_seq) ? data.args.probe_seq : 0;
+    probe(seq);
+  });
+
+  if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+    navigator.mediaDevices.addEventListener("devicechange", function () {
+      lastKey = "";
+      probe(Date.now());
+    });
+  }
+
+  sendMsg("streamlit:componentReady", { apiVersion: 1 });
+  sendMsg("streamlit:setFrameHeight", { height: 0 });
+  probe(0);
+})();
+</script>
+</body>
+</html>
